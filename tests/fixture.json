@@ -1,0 +1,93 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소",
+  "sampleCsv": "주소,메모\r\n서울 강남구 역삼동 808,행1\r\n",
+  "sampleValues": [
+    "서울 강남구 역삼동 808"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_standardize": {
+      "matched": true,
+      "normalized": {
+        "full": "서울특별시 강남구 역삼동 808",
+        "roadAddress": "서울특별시 강남구 테헤란로 152",
+        "sido": "서울특별시",
+        "sigungu": "강남구",
+        "eupmyeondong": "역삼동"
+      },
+      "codes": {
+        "pnu": "1168010100108080000",
+        "bjdongCode": "1168010100",
+        "lawdCd": "11680"
+      },
+      "point": {
+        "x": 127.0250516,
+        "y": 37.5043681
+      },
+      "zipcode": "06123",
+      "confidence": "exact",
+      "warnings": [],
+      "cost": 30
+    },
+    "/rest/geo_neighborhood": {
+      "label": "역삼동",
+      "radius": 800,
+      "categories": [
+        {
+          "name": "편의점",
+          "count": 6,
+          "nearest": [
+            {
+              "name": "예시편의점",
+              "distanceM": 33.9
+            }
+          ]
+        },
+        {
+          "name": "지하철역",
+          "count": 2,
+          "nearest": [
+            {
+              "name": "강남역",
+              "distanceM": 301.2
+            }
+          ]
+        }
+      ],
+      "cost": 40
+    }
+  },
+  "expect": {
+    "카테고리": "편의점",
+    "시설 수": 6
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울 강남구 역삼동 808",
+      "표준 주소": "서울특별시 강남구 테헤란로 152",
+      "카테고리": "편의점",
+      "시설 수": 6,
+      "최근접": "예시편의점",
+      "거리(m)": 33.9,
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "서울 강남구 역삼동 808",
+      "표준 주소": "서울특별시 강남구 테헤란로 152",
+      "카테고리": "지하철역",
+      "시설 수": 2,
+      "최근접": "강남역",
+      "거리(m)": 301.2,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_standardize",
+    "/rest/geo_neighborhood"
+  ],
+  "expectedFirstParams": {
+    "address": "서울 강남구 역삼동 808"
+  }
+}

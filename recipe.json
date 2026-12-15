@@ -1,0 +1,83 @@
+{
+  "id": "apick-skill-site-location-brief",
+  "bin": "skill-site-location-brief",
+  "title": "후보지 주변 환경 브리프 스킬",
+  "description": "주소를 표준화하고 반경 안 편의시설·교통 시설을 요약해 후보지 입지 브리프를 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "radius",
+      "help": "반경(m)",
+      "default": "800"
+    }
+  ],
+  "steps": [
+    {
+      "id": "std",
+      "endpoint": "/rest/geo_standardize",
+      "params": {
+        "address": "{input}"
+      }
+    },
+    {
+      "id": "near",
+      "endpoint": "/rest/geo_neighborhood",
+      "params": {
+        "address": "{@std:normalized.roadAddress|normalized.full}",
+        "radius": "{opt.radius}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "표준 주소",
+      "path": [
+        "normalized.roadAddress"
+      ],
+      "step": "std",
+      "scope": "root"
+    },
+    {
+      "name": "카테고리",
+      "path": [
+        "name"
+      ],
+      "step": "near"
+    },
+    {
+      "name": "시설 수",
+      "path": [
+        "count"
+      ],
+      "step": "near",
+      "fmt": "num"
+    },
+    {
+      "name": "최근접",
+      "path": [
+        "nearest.0.name"
+      ],
+      "step": "near"
+    },
+    {
+      "name": "거리(m)",
+      "path": [
+        "nearest.0.distanceM"
+      ],
+      "step": "near",
+      "fmt": "num"
+    }
+  ],
+  "rows": {
+    "path": [
+      "categories"
+    ],
+    "step": "near"
+  }
+}
