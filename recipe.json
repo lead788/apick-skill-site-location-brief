@@ -38,7 +38,8 @@
     {
       "name": "표준 주소",
       "path": [
-        "normalized.roadAddress"
+        "normalized.roadAddress",
+        "normalized.full"
       ],
       "step": "std",
       "scope": "root"
